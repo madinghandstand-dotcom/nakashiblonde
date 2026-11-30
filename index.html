@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1ec">
+  <title>Odstín — virtuální zkoušení</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Odstín, začátek">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ODSTÍN<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-center"><span class="status-pip"></span> VIRTUÁLNÍ ZKOUŠENÍ</div>
+      <a class="top-link" href="#editor">Vybrat barvu <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div>
+          <p class="kicker"><span>01</span> / COLOR STUDIO</p>
+          <h1>Nový odstín.<br><em>Pořád ty.</em></h1>
+        </div>
+        <p class="intro-copy">Vyzkoušejte si barvu vlasů i vousů zvlášť.<br>Najděte kombinaci, která vám sedí.</p>
+      </section>
+
+      <section class="studio" aria-label="Virtuální změna barvy">
+        <div class="preview-column">
+          <div class="preview-toolbar">
+            <div class="preview-label"><span class="live-dot"></span><span>NÁHLED</span><span class="toolbar-divider">/</span><span class="toolbar-muted">PŮVODNÍ FOTKA</span></div>
+            <button class="compare-button" id="compareButton" type="button" aria-pressed="false"><span class="compare-icon">◐</span> Podržte pro originál</button>
+          </div>
+          <div class="portrait-stage" id="portraitStage">
+            <canvas id="colorCanvas" aria-label="Náhled obarvených vlasů a vousů"></canvas>
+            <div class="image-status" id="imageStatus" role="status">
+              <span class="status-spinner" aria-hidden="true"></span>
+              <strong>Načítám vrstvy z Photoshopu</strong>
+              <span class="status-detail" id="statusDetail">Chvilku strpení…</span>
+            </div>
+            <div class="compare-badge" id="compareBadge" hidden>PŮVODNÍ PODOBA</div>
+          </div>
+          <div class="preview-meta">
+            <span><span class="meta-icon">✳</span> Přirozená textura a světlo zůstávají zachované</span>
+            <span id="canvasSize">1076 × 1076 px</span>
+          </div>
+          <div class="look-summary" aria-label="Aktuální kombinace barev">
+            <div class="summary-item"><span class="summary-swatch" id="hairSummarySwatch"></span><span>VLASY</span><strong id="hairSummary">Čokoládová</strong></div>
+            <span class="summary-divider"></span>
+            <div class="summary-item"><span class="summary-swatch" id="beardSummarySwatch"></span><span>VOUSY</span><strong id="beardSummary">Čokoládová</strong></div>
+          </div>
+        </div>
+
+        <aside class="editor" id="editor" aria-label="Nastavení odstínu">
+          <div class="editor-heading">
+            <div><p class="kicker"><span>VÝBĚR</span> / 01</p><h2>Váš odstín</h2></div>
+            <button class="reset-icon" id="resetButton" type="button" aria-label="Vrátit původní barvy" title="Vrátit původní barvy">↺</button>
+          </div>
+
+          <div class="area-tabs" role="tablist" aria-label="Vyberte oblast">
+            <button class="area-tab is-active" id="hairTab" type="button" role="tab" aria-selected="true" data-area="hair"><span class="area-number">01</span><span>Vlasy</span><span class="tab-arrow">↗</span></button>
+            <button class="area-tab" id="beardTab" type="button" role="tab" aria-selected="false" data-area="beard"><span class="area-number">02</span><span>Vousy</span><span class="tab-arrow">↗</span></button>
+          </div>
+
+          <div class="selected-tone">
+            <div><span class="selected-caption">VYBRANÝ ODSTÍN</span><strong id="selectedName">Čokoládová</strong></div>
+            <span class="selected-color" id="selectedColor" aria-hidden="true"></span>
+          </div>
+
+          <div class="palette-heading"><span>VYBERTE BARVU</span><span id="paletteCount">12 ODSTÍNŮ</span></div>
+          <div class="palette" id="palette" aria-label="Barevná paleta"></div>
+
+          <label class="custom-color" for="customColor">
+            <span class="custom-plus">＋</span><span>Vlastní odstín</span><span class="custom-hint">Otevřít výběr</span>
+            <input id="customColor" type="color" value="#754832" aria-label="Vybrat vlastní barvu">
+          </label>
+
+          <div class="intensity">
+            <div class="intensity-heading"><label for="strength">SÍLA ODSTÍNU</label><span id="strengthValue">82 %</span></div>
+            <input id="strength" type="range" min="25" max="100" value="82">
+            <div class="range-ends"><span>Jemný tón</span><span>Výrazná změna</span></div>
+          </div>
+
+          <div class="editor-bottom">
+            <button class="save-button" id="downloadButton" type="button"><span>Stáhnout náhled</span><span class="save-arrow">↓</span></button>
+            <p>Vše probíhá přímo ve vašem prohlížeči.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer"><span>ODSTÍN<span class="brand-dot">.</span></span><span>Malá změna, nový pohled.</span><span>VAŠE BARVA · VAŠE PRAVIDLA</span></footer>
+  </div>
+</body>
+</html>
