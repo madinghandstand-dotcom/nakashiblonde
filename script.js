@@ -1,10 +1,19 @@
 (() => {
   'use strict';
 
-  const assets = {
-    original: { src: 'image1-1_orig_0002_Original.png' },
-    hair: { src: 'image1-1_orig_0001_Vlasy.png', x: 410, y: 46 },
-    beard: { src: 'image1-1_orig_0000_Vousy.png', x: 429, y: 330 }
+  const portraits = {
+    first: {
+      name: 'PŮVODNÍ FOTKA',
+      original: { src: 'image1-1_orig_0002_Original.png' },
+      hair: { src: 'image1-1_orig_0001_Vlasy.png', x: 410, y: 46 },
+      beard: { src: 'image1-1_orig_0000_Vousy.png', x: 429, y: 330 }
+    },
+    second: {
+      name: 'NOVÝ PORTRÉT',
+      original: { src: 'portrait-02-original.png' },
+      hair: { src: 'portrait-02-hair.png', x: 335, y: 45 },
+      beard: { src: 'portrait-02-beard.png', x: 342, y: 151 }
+    }
   };
 
   const palette = [
@@ -35,8 +44,11 @@
   const compareBadge = document.getElementById('compareBadge');
   const customColor = document.getElementById('customColor');
   const tabs = [...document.querySelectorAll('.area-tab')];
+  const portraitButtons = [...document.querySelectorAll('.portrait-choice')];
+  const portraitName = document.getElementById('portraitName');
 
-  const loaded = {};
+  let loaded = {};
+  let loadGeneration = 0;
   const state = {
     activeArea: 'hair',
     colors: { hair: palette[2], beard: palette[2] },
@@ -56,7 +68,7 @@
   function setStatusError() {
     statusBox.classList.add('is-error');
     statusBox.querySelector('strong').textContent = 'Chybí exportované vrstvy z PSD';
-    statusDetail.textContent = 'Ve stejné složce jako index.html musí být image1-1_orig_0002_Original.png, image1-1_orig_0001_Vlasy.png a image1-1_orig_0000_Vousy.png.';
+    statusDetail.textContent = 'Zkontrolujte, že jsou PNG vrstvy obou portrétů ve stejné složce jako index.html.';
   }
 
   function makeTintedLayer(area, color, amount) {
@@ -149,6 +161,38 @@
     paletteNode.append(button);
   }
 
+  async function selectPortrait(id) {
+    const generation = ++loadGeneration;
+    const portrait = portraits[id];
+    portraitButtons.forEach((button) => {
+      const active = button.dataset.portrait === id;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    portraitName.textContent = portrait.name;
+    statusBox.hidden = false;
+    statusBox.classList.remove('is-error');
+    statusBox.querySelector('strong').textContent = 'Načítám portrét';
+    statusDetail.textContent = 'Chvilku strpení…';
+    canvas.classList.remove('is-ready');
+    try {
+      const entries = await Promise.all(Object.entries(portrait).filter(([key]) => key !== 'name').map(async ([name, info]) => {
+        return [name, { image: await loadImage(info.src), x: info.x || 0, y: info.y || 0 }];
+      }));
+      if (generation !== loadGeneration) return;
+      loaded = Object.fromEntries(entries);
+      statusBox.hidden = true;
+      updatePaletteSelection();
+      render();
+    } catch (error) {
+      if (generation !== loadGeneration) return;
+      console.error('Photoshop layer loading failed:', error.message);
+      setStatusError();
+    }
+  }
+
+  portraitButtons.forEach((button) => button.addEventListener('click', () => selectPortrait(button.dataset.portrait)));
+
   tabs.forEach((tab) => tab.addEventListener('click', () => {
     state.activeArea = tab.dataset.area;
     tabs.forEach((item) => {
@@ -216,16 +260,7 @@
     }, 'image/png');
   });
 
-  Promise.all(Object.entries(assets).map(async ([name, info]) => {
-    loaded[name] = { image: await loadImage(info.src), x: info.x || 0, y: info.y || 0 };
-  })).then(() => {
-    statusBox.hidden = true;
-    updatePaletteSelection();
-    render();
-  }).catch((error) => {
-    console.error('Photoshop layer loading failed:', error.message);
-    setStatusError();
-  });
+  selectPortrait('first');
 
   const initialProgress = (state.strength - Number(strength.min)) / (Number(strength.max) - Number(strength.min)) * 100;
   strength.style.setProperty('--range-progress', `${initialProgress}%`);
