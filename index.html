@@ -31,8 +31,12 @@
       <section class="studio" aria-label="Virtuální změna barvy">
         <div class="preview-column">
           <div class="preview-toolbar">
-            <div class="preview-label"><span class="live-dot"></span><span>NÁHLED</span><span class="toolbar-divider">/</span><span class="toolbar-muted">PŮVODNÍ FOTKA</span></div>
+            <div class="preview-label"><span class="live-dot"></span><span>NÁHLED</span><span class="toolbar-divider">/</span><span class="toolbar-muted" id="portraitName">PŮVODNÍ FOTKA</span></div>
             <button class="compare-button" id="compareButton" type="button" aria-pressed="false"><span class="compare-icon">◐</span> Podržte pro originál</button>
+          </div>
+          <div class="portrait-switcher" role="group" aria-label="Vyberte portrét">
+            <button class="portrait-choice is-active" type="button" data-portrait="first" aria-pressed="true"><span class="portrait-choice-number">01</span><span>Původní</span></button>
+            <button class="portrait-choice" type="button" data-portrait="second" aria-pressed="false"><span class="portrait-choice-number">02</span><span>Nový portrét</span></button>
           </div>
           <div class="portrait-stage" id="portraitStage">
             <canvas id="colorCanvas" aria-label="Náhled obarvených vlasů a vousů"></canvas>
